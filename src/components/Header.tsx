@@ -1,19 +1,13 @@
 import Link from "next/link";
 import { Layers, UserCircle } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
-import { getLanguage } from "@/lib/language";
-
-const profileNames = {
-  en: "Profile",
-  fi: "Profiili",
-  ar: "الملف الشخصي",
-};
+import { getTranslations } from "@/lib/translations";
 
 export default async function Header() {
-  const language = await getLanguage();
+  const t = await getTranslations();
 
   return (
-    <header className="flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-white px-6 py-2">
+    <header className="flex min-h-16 flex-wrap items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 py-2 sm:px-6">
       <Link
         href="/dashboard"
         className="flex items-center gap-2"
@@ -35,7 +29,7 @@ export default async function Header() {
         >
           <UserCircle size={26} />
 
-          <span>{profileNames[language]}</span>
+          <span>{t.navigation.profile}</span>
         </Link>
       </div>
     </header>

@@ -5,58 +5,52 @@ import { usePathname } from "next/navigation";
 
 import {
   LayoutDashboard,
-  ListTodo,
-  CalendarDays,
   Pill,
-  NotebookPen,
   UserRound,
 } from "lucide-react";
 
+import type { Translations } from "@/locales/en";
+
+type SidebarProps = {
+  navigation: Translations["navigation"];
+};
+
 const menuItems = [
   {
-    name: "Dashboard",
+    key: "dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
   },
   {
-    name: "Tasks",
-    href: "/tasks",
-    icon: ListTodo,
-  },
-  {
-    name: "Calendar",
-    href: "/calendar",
-    icon: CalendarDays,
-  },
-  {
-    name: "Medication",
+    key: "medication",
     href: "/medication",
     icon: Pill,
   },
   {
-    name: "Notes",
-    href: "/notes",
-    icon: NotebookPen,
-  },
-  {
-    name: "Profile",
+    key: "profile",
     href: "/profile",
     icon: UserRound,
   },
-];
+] as const;
 
-export default function Sidebar() {
+export default function Sidebar({
+  navigation,
+}: SidebarProps) {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 shrink-0 border-r border-gray-200 bg-white p-4">
-      <p className="mb-4 px-3 text-xs font-semibold uppercase text-gray-400">
-        Workspace
+    <aside className="w-full shrink-0 border-b border-gray-200 bg-white p-4 md:w-64 md:border-b-0 md:border-e">
+      <p className="mb-4 hidden px-3 text-xs font-semibold uppercase text-gray-500 md:block">
+        {navigation.workspace}
       </p>
 
-      <nav className="space-y-2">
+      <nav
+        aria-label={navigation.workspace}
+        className="grid grid-cols-3 gap-2 md:grid-cols-1"
+      >
         {menuItems.map((item) => {
           const Icon = item.icon;
+
           const isActive =
             pathname === item.href ||
             pathname.startsWith(`${item.href}/`);
@@ -66,14 +60,15 @@ export default function Sidebar() {
               key={item.href}
               href={item.href}
               aria-current={isActive ? "page" : undefined}
-              className={`flex items-center gap-3 rounded-lg px-3 py-3 transition-colors ${
+              className={`flex flex-col items-center justify-center gap-2 rounded-lg px-2 py-3 text-center text-sm transition-colors md:flex-row md:justify-start md:gap-3 md:px-3 md:text-base ${
                 isActive
                   ? "bg-teal-50 font-medium text-teal-700"
                   : "text-gray-600 hover:bg-gray-100"
               }`}
             >
               <Icon size={20} />
-              <span>{item.name}</span>
+
+              <span>{navigation[item.key]}</span>
             </Link>
           );
         })}

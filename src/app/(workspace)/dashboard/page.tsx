@@ -1,17 +1,11 @@
-﻿import { getLanguage } from "@/lib/language";
-
-const titles = {
-  en: "Dashboard",
-  fi: "Etusivu",
-  ar: "لوحة التحكم",
-};
+﻿import { getTranslations } from "@/lib/translations";
 
 export default async function DashboardPage() {
-  const language = await getLanguage();
+  const t = await getTranslations();
 
   return (
     <h1 className="text-3xl font-bold">
-      {titles[language]}
+      {t.navigation.dashboard}
     </h1>
   );
 }

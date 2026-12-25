@@ -1,1 +1,8 @@
-﻿export default function Page() { return <h1>login</h1> }
+﻿import LoginForm from "@/components/LoginForm";
+import { getTranslations } from "@/lib/translations";
+
+export default async function LoginPage() {
+  const t = await getTranslations();
+
+  return <LoginForm auth={t.auth} />;
+}

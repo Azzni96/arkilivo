@@ -1,1 +1,8 @@
-﻿export default function Page() { return <h1>register</h1> }
+﻿import RegisterForm from "@/components/RegisterForm";
+import { getTranslations } from "@/lib/translations";
+
+export default async function RegisterPage() {
+  const t = await getTranslations();
+
+  return <RegisterForm auth={t.auth} />;
+}
