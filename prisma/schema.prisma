@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum EmailTokenPurpose {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model User {
+  id             String       @id @default(uuid()) @db.Uuid
+  email          String       @unique
+  emailVerified  DateTime?
+  passwordHash   String
+  sessionVersion Int          @default(0)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  emailTokens    EmailToken[]
+
+  @@map("users")
+}
+
+model EmailToken {
+  userId         String            @db.Uuid
+  purpose        EmailTokenPurpose
+  tokenHash      String
+  expiresAt      DateTime
+  failedAttempts Int               @default(0)
+  lastSentAt     DateTime          @default(now())
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, purpose])
+  @@map("email_tokens")
+}
